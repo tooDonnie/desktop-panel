@@ -10,6 +10,13 @@ namespace DesktopPanel
 
         public static PanelSettings Load()
         {
+            var settings = Read();
+            if (UnsortedBox.AddOnce(settings)) Save(settings);
+            return settings;
+        }
+
+        static PanelSettings Read()
+        {
             if (File.Exists(FilePath))
             {
                 try

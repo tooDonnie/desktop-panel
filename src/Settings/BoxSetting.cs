@@ -7,6 +7,7 @@ namespace DesktopPanel
         public int IconsAcross = 3;
         // zero means fit the icons
         public int Rows;
+        public bool AddTile;
 
         public BoxSetting Clone()
         {

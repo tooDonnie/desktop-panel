@@ -14,7 +14,7 @@ namespace DesktopPanel
             if (name == null || Taken(panel, name)) return null;
 
             panel.Folders.Create(name);
-            var box = new BoxSetting { Name = name, Column = column };
+            var box = new BoxSetting { Name = name, Column = column, AddTile = UnsortedBox.Matches(name) };
             panel.Settings.Boxes.Add(box);
             return box;
         }

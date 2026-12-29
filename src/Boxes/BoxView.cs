@@ -22,10 +22,13 @@ namespace DesktopPanel
             this.panel = panel;
 
             var shortcuts = panel.Folders.Shortcuts(box.Name);
-            ShownRows = BoxSize.ShownRows(box, shortcuts.Count, Math.Max(1, settings.MaxRows));
+            var tileCount = shortcuts.Count;
+            if (box.AddTile) tileCount++;
+            ShownRows = BoxSize.ShownRows(box, tileCount, Math.Max(1, settings.MaxRows));
 
             var across = Math.Max(1, box.IconsAcross);
             var tiles = new UniformGrid { Columns = across, Width = across * ShortcutTile.WidthFor(settings), MinHeight = 40, VerticalAlignment = VerticalAlignment.Top };
+            if (box.AddTile) tiles.Children.Add(new AddTile(box, settings, panel));
             foreach (var shortcut in shortcuts) tiles.Children.Add(new ShortcutTile(shortcut, settings, panel));
 
             var scroll = new ScrollViewer

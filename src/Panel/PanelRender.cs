@@ -1,5 +1,6 @@
 using System.IO;
 using System.Windows;
+using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -12,6 +13,9 @@ namespace DesktopPanel
             var content = (FrameworkElement)window.Content;
             window.Content = null;
             content.Resources = window.Resources;
+            // detached content loses these
+            TextElement.SetForeground(content, window.Foreground);
+            TextElement.SetFontFamily(content, window.FontFamily);
             content.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             content.Arrange(new Rect(content.DesiredSize));
             content.UpdateLayout();

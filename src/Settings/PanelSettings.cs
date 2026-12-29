@@ -16,6 +16,7 @@ namespace DesktopPanel
         public int MaxRows = 5;
         public int IconSize = 40;
         public string Font = "Segoe UI";
+        public bool UnsortedAdded;
         public List<BoxSetting> Boxes = new List<BoxSetting>();
 
         public static List<BoxSetting> DefaultBoxes()
