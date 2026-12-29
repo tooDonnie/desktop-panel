@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -12,6 +13,7 @@ namespace DesktopPanel
         readonly BoxSetting box;
         readonly PanelSettings settings;
         readonly PanelWindow panel;
+        readonly List<string> shortcuts;
 
         public readonly int ShownRows;
 
@@ -21,7 +23,7 @@ namespace DesktopPanel
             this.settings = settings;
             this.panel = panel;
 
-            var shortcuts = panel.Folders.Shortcuts(box.Name);
+            shortcuts = BoxSorting.Apply(box, panel.Folders.Shortcuts(box.Name));
             var tileCount = shortcuts.Count;
             if (box.AddTile) tileCount++;
             ShownRows = BoxSize.ShownRows(box, tileCount, Math.Max(1, settings.MaxRows));
@@ -69,6 +71,17 @@ namespace DesktopPanel
                 Margin = new Thickness(0, 2, 0, 6),
             };
             var header = new Border { Child = title, Background = Brushes.Transparent, CornerRadius = new CornerRadius(6) };
+            if (panel.Mode == PanelMode.Locked)
+            {
+                // keeps a long title off the button
+                title.Margin = new Thickness(22, 2, 22, 6);
+                title.TextTrimming = TextTrimming.CharacterEllipsis;
+                var row = new Grid();
+                header.Child = null;
+                row.Children.Add(title);
+                row.Children.Add(new AddButton(box, settings, panel));
+                header.Child = row;
+            }
             if (!panel.IsEditing) return header;
 
             header.Background = PanelTheme.Fill("#22888888");
@@ -96,6 +109,7 @@ namespace DesktopPanel
             {
                 var files = e.Data.GetData(DataFormats.FileDrop) as string[];
                 if (files == null) return;
+                if (ManualReorder.TryDrop(box, shortcuts, files, e, panel)) return;
 
                 panel.Change(() => { foreach (var file in files) panel.Folders.Add(box.Name, file); });
             };

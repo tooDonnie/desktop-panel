@@ -151,6 +151,13 @@ namespace DesktopPanel
             Refresh();
         }
 
+        public void SetKeepOpen(bool keep)
+        {
+            KeepOpen = keep;
+            // click handlers finish first
+            Dispatcher.BeginInvoke(new Action(Refresh));
+        }
+
         public void ResetPosition()
         {
             PanelPosition.Reset();

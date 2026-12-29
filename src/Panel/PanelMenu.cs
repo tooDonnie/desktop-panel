@@ -16,6 +16,7 @@ namespace DesktopPanel
             if (box != null)
             {
                 menu.Items.Add(PanelStyle.Item("\uE8AC", "Rename box", () => Rename(panel, box)));
+                menu.Items.Add(SortMenu.Build(panel, box));
                 // folder stays on disk
                 menu.Items.Add(PanelStyle.Item("\uED1A", "Hide box", () => panel.ChangeAndSave(() => panel.Settings.Boxes.Remove(box))));
             }
@@ -26,7 +27,7 @@ namespace DesktopPanel
             menu.Items.Add(new Separator());
 
             var keep = new MenuItem { Header = "Keep open", IsCheckable = true, IsChecked = panel.KeepOpen, Icon = PanelStyle.Glyph("\uE718", 14) };
-            keep.Click += (sender, e) => panel.KeepOpen = keep.IsChecked;
+            keep.Click += (sender, e) => panel.SetKeepOpen(keep.IsChecked);
             menu.Items.Add(keep);
             menu.Items.Add(PanelStyle.Item("\uE713", "Settings", panel.OpenSettings));
             menu.Items.Add(PanelStyle.Item("\uE72C", "Reset position", panel.ResetPosition));

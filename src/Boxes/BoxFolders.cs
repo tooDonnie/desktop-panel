@@ -45,9 +45,16 @@ namespace DesktopPanel
             var fromBox = IsShortcut(source) && IsInBox(source);
             if (fromBox && SameFolder(Path.GetDirectoryName(source), folder)) return;
 
-            if (fromBox) File.Move(source, FreePath(folder, Path.GetFileName(source)));
+            if (fromBox) MoveIn(source, FreePath(folder, Path.GetFileName(source)));
             else if (IsShortcut(source)) File.Copy(source, FreePath(folder, Path.GetFileName(source)));
             else ShortcutWriter.Write(FreePath(folder, Path.GetFileNameWithoutExtension(source) + ".lnk"), source, "");
+        }
+
+        // newest sort counts from the move
+        static void MoveIn(string source, string target)
+        {
+            File.Move(source, target);
+            File.SetCreationTimeUtc(target, DateTime.UtcNow);
         }
 
         public void Rename(string shortcut, string newName)

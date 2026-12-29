@@ -1,4 +1,5 @@
 using System.IO;
+using System.Linq;
 using System.Windows.Controls;
 
 namespace DesktopPanel
@@ -28,7 +29,15 @@ namespace DesktopPanel
         static void Rename(string shortcut, PanelWindow panel)
         {
             var name = panel.WhileHeldOpen(() => NamePrompt.Ask(panel, panel.Settings, "Rename", Path.GetFileNameWithoutExtension(shortcut)));
-            if (name != null) panel.Change(() => panel.Folders.Rename(shortcut, name));
+            if (name == null) return;
+
+            var renamed = Path.Combine(Path.GetDirectoryName(shortcut), name + Path.GetExtension(shortcut));
+            var boxName = Path.GetFileName(Path.GetDirectoryName(shortcut));
+            panel.ChangeAndSave(() =>
+            {
+                panel.Folders.Rename(shortcut, name);
+                foreach (var box in panel.Settings.Boxes.Where(box => box.Name == boxName)) BoxSorting.Renamed(box, shortcut, renamed);
+            });
         }
     }
 }

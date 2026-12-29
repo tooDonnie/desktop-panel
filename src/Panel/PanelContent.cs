@@ -23,7 +23,8 @@ namespace DesktopPanel
             {
                 Child = row,
                 ContextMenu = PanelMenu.Build(panel, null),
-                Padding = new Thickness(8),
+                // top strip holds pin and lock
+                Padding = new Thickness(8, 26, 8, 8),
                 CornerRadius = new CornerRadius(12),
                 Background = PanelTheme.Fill(settings.Background, settings.Opacity),
                 BorderBrush = PanelTheme.Fill(settings.Border),
@@ -33,6 +34,7 @@ namespace DesktopPanel
 
             var layers = new Grid();
             layers.Children.Add(body);
+            layers.Children.Add(new PinButton(settings, panel));
             layers.Children.Add(new LockButton(panel.Mode, settings, panel.SetMode));
             return layers;
         }

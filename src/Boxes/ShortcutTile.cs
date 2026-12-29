@@ -13,6 +13,11 @@ namespace DesktopPanel
         readonly PanelWindow panel;
         Point? pressed;
 
+        public string Shortcut
+        {
+            get { return shortcut; }
+        }
+
         public static int WidthFor(PanelSettings settings)
         {
             return settings.IconSize + 46;

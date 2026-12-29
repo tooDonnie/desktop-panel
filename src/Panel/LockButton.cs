@@ -19,7 +19,7 @@ namespace DesktopPanel
             Padding = new Thickness(5);
             HorizontalAlignment = HorizontalAlignment.Right;
             VerticalAlignment = VerticalAlignment.Top;
-            Margin = new Thickness(0, 17, 18, 0);
+            Margin = new Thickness(0, 5, 10, 0);
 
             var menu = new ContextMenu { PlacementTarget = this, Placement = PlacementMode.Bottom };
             PanelStyle.Apply(menu, settings);
