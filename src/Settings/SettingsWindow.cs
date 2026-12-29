@@ -49,16 +49,9 @@ namespace DesktopPanel
 
         UIElement BuildColors()
         {
-            var themes = new WrapPanel();
-            foreach (var theme in ThemePreset.All)
-            {
-                var preset = theme;
-                themes.Children.Add(SettingsControls.SmallButton(preset.Name, () => { preset.ApplyTo(panel.Settings); Redraw(); }));
-            }
-
             var settings = panel.Settings;
             var colors = new StackPanel();
-            colors.Children.Add(themes);
+            colors.Children.Add(new ThemeBar(panel, this, Redraw));
             colors.Children.Add(ColorRow("Background", settings.Background, value => panel.Settings.Background = value));
             colors.Children.Add(ColorRow("Border", settings.Border, value => panel.Settings.Border = value));
             colors.Children.Add(ColorRow("Box fill", settings.BoxFill, value => panel.Settings.BoxFill = value));
