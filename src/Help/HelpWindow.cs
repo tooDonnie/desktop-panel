@@ -1,3 +1,4 @@
+using System;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
@@ -36,7 +37,8 @@ namespace DesktopPanel
         {
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
-            var body = new StackPanel { Width = 520, Margin = new Thickness(14, 0, 14, 6) };
+            var width = Math.Min(860, SystemParameters.WorkArea.Width - 80);
+            var body = new StackPanel { Width = width, Margin = new Thickness(14, 0, 14, 6) };
             foreach (var topic in Topics) body.Children.Add(BuildTopic(topic[0], topic[1], topic[2]));
 
             var room = SystemParameters.WorkArea.Height - 120;
@@ -45,12 +47,12 @@ namespace DesktopPanel
 
         static UIElement BuildTopic(string title, string text, string picture)
         {
-            var heading = new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, FontSize = 15 };
+            var heading = new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, FontSize = 19 };
             heading.SetResourceReference(TextBlock.ForegroundProperty, "Accent");
 
             var topic = new StackPanel { Margin = new Thickness(0, 0, 0, 16) };
             topic.Children.Add(heading);
-            topic.Children.Add(new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap });
+            topic.Children.Add(new TextBlock { Text = text, FontSize = 15, TextWrapping = TextWrapping.Wrap });
             if (picture != null) topic.Children.Add(BuildPicture(picture));
             return topic;
         }
@@ -66,7 +68,7 @@ namespace DesktopPanel
                 source.EndInit();
             }
 
-            var image = new Image { Source = source, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly, MaxHeight = 280, Margin = new Thickness(0, 8, 0, 0) };
+            var image = new Image { Source = source, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly, MaxHeight = 460, Margin = new Thickness(0, 8, 0, 0) };
             RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
             return image;
         }

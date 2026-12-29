@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Documents;
@@ -20,7 +21,7 @@ namespace DesktopPanel
             content.Arrange(new Rect(content.DesiredSize));
             content.UpdateLayout();
 
-            var bitmap = new RenderTargetBitmap((int)content.ActualWidth, (int)content.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+            var bitmap = new RenderTargetBitmap((int)Math.Ceiling(content.ActualWidth), (int)Math.Ceiling(content.ActualHeight), 96, 96, PixelFormats.Pbgra32);
             bitmap.Render(content);
 
             var encoder = new PngBitmapEncoder();

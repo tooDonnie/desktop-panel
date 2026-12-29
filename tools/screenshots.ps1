@@ -1,4 +1,4 @@
-# remakes the How to use pictures from demo data, never from your own boxes
+# remakes the How to use pictures from a fixed app list, not from your boxes
 # run after build.cmd, then build again to embed them
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
@@ -12,22 +12,30 @@ if (Test-Path $demo) { Remove-Item -Recurse -Force $demo }
 $asm = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Join-Path $repo 'DesktopPanel.exe')))
 function Get-AppType($name) { $asm.GetType("DesktopPanel.$name") }
 
-$write = (Get-AppType 'ShortcutWriter').GetMethod('Write')
+# only these names are looked up, anything not installed is skipped
 $boxes = [ordered]@{
-    'Unsorted' = @{ 'Calculator' = 'calc.exe'; 'Notepad' = 'notepad.exe' }
-    'Apps'     = @{ 'Command Prompt' = 'cmd.exe'; 'Control Panel' = 'control.exe'; 'Task Manager' = 'taskmgr.exe'; 'Character Map' = 'charmap.exe'; 'System Info' = 'msinfo32.exe'; 'Magnifier' = 'magnify.exe' }
-    'Tools'    = @{ 'Resource Monitor' = 'resmon.exe'; 'DirectX' = 'dxdiag.exe'; 'Notepad' = 'notepad.exe' }
+    'Unsorted' = 'Firefox', 'WizTree'
+    'Games'    = 'Steam', 'Vortex', 'Beyond-All-Reason', 'Warhammer 40000 - Dawn of War IV'
+    'Dev'      = 'Visual Studio Code', 'Unity Hub', 'Fork', 'Notepad++'
 }
+$places = [Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('CommonPrograms'), "$env:USERPROFILE\Shortcuts"
+$installed = Get-ChildItem $places -Recurse -Include *.lnk, *.url -ErrorAction SilentlyContinue
+
 $demoApps = @()
 foreach ($box in $boxes.Keys) {
     New-Item -ItemType Directory -Force "$demo\$box" | Out-Null
-    foreach ($app in $boxes[$box].Keys) {
-        $link = "$demo\$box\$app.lnk"
-        $write.Invoke($null, @($link, "$env:windir\System32\$($boxes[$box][$app])", ''))
+    foreach ($app in $boxes[$box]) {
+        $found = $installed | Where-Object BaseName -eq $app | Select-Object -First 1
+        if (-not $found) {
+            Write-Warning "$app is not installed, skipped"
+            continue
+        }
+        $link = "$demo\$box\$($found.Name)"
+        Copy-Item $found.FullName $link
         $demoApps += $link
     }
 }
-$demoApps = [string[]]($demoApps | Sort-Object { Split-Path $_ -Leaf } -Unique)
+$demoApps = [string[]]($demoApps | Sort-Object { Split-Path $_ -Leaf })
 
 $settings = [Activator]::CreateInstance((Get-AppType 'PanelSettings'))
 $column = 1
