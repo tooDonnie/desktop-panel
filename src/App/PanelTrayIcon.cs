@@ -13,7 +13,7 @@ namespace DesktopPanel
         {
             icon = new NotifyIcon
             {
-                Text = "Desktop Panel",
+                Text = AppInfo.Name,
                 Icon = Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location),
                 Visible = true,
             };

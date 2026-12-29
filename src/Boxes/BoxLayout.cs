@@ -5,6 +5,12 @@ namespace DesktopPanel
 {
     public static class BoxLayout
     {
+        public static void PlaceBelow(List<BoxSetting> boxes, BoxSetting moving, BoxSetting above)
+        {
+            var next = boxes.Where(box => box.Column == above.Column && box != moving).SkipWhile(box => box != above).Skip(1).FirstOrDefault();
+            Place(boxes, moving, above.Column, next);
+        }
+
         // null before means column end
         public static void Place(List<BoxSetting> boxes, BoxSetting moving, int column, BoxSetting before)
         {

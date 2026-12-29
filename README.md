@@ -27,6 +27,27 @@ Then run `DesktopPanel.exe`.
 | Shortcuts, one folder per box | `%USERPROFILE%\Shortcuts` |
 | Settings | `%APPDATA%\DesktopPanel\settings.xml` |
 
+## Code layout
+
+| Folder in `src` | What is in it |
+|---|---|
+| `App` | Startup, tray icon, single instance, start with Windows |
+| `Panel` | The panel window, its content, position and menus |
+| `Boxes` | Boxes, shortcut tiles, drag and drop, resizing |
+| `Settings` | Settings file, settings window, themes |
+| `Look` | Styles and colors |
+| `Dialogs` | Name prompt and help |
+| `Shell` | Windows icon and shortcut calls |
+
+`build.cmd` picks up every `.cs` file under `src`. The compiler is the one in .NET Framework, so the code is C# 5 (no `$""`, `?.` or `nameof`).
+
+Common changes:
+
+- **New theme:** add a line to `ThemePreset.All`.
+- **New menu entry:** `PanelMenu` (boxes), `TileMenu` (icons) or `TrayMenu`.
+- **New setting:** add a field to `PanelSettings`, then a row in `SettingsWindow`.
+- **Check the layout:** `DesktopPanel.exe --render out.png`.
+
 ## AI disclaimer
 
 Used Claude to help write and debug this.

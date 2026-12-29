@@ -6,7 +6,7 @@ namespace DesktopPanel
 {
     public static class AutoStart
     {
-        static readonly string Link = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "Desktop Panel.lnk");
+        static readonly string Link = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), AppInfo.Name + ".lnk");
 
         public static bool Enabled
         {

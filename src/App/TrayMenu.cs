@@ -14,7 +14,7 @@ namespace DesktopPanel
         {
             var header = new TextBlock
             {
-                Text = "Desktop Panel",
+                Text = AppInfo.Name,
                 FontStyle = FontStyles.Italic,
                 Foreground = Brushes.Gray,
                 HorizontalAlignment = HorizontalAlignment.Center,

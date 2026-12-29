@@ -24,7 +24,7 @@ namespace DesktopPanel
 
             foreach (var box in panel.Settings.Boxes) Children.Add(BuildRow(box));
 
-            Children.Add(SettingsWindow.SmallButton("Add box", Add));
+            Children.Add(SettingsControls.SmallButton("Add box", Add));
         }
 
         UIElement BuildRow(BoxSetting box)

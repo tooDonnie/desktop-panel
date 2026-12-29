@@ -31,7 +31,7 @@ namespace DesktopPanel
             }
             catch (IOException error)
             {
-                MessageBox.Show(error.Message, "Desktop Panel");
+                MessageBox.Show(error.Message, AppInfo.Name);
                 return false;
             }
 

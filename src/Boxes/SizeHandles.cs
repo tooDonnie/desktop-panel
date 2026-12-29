@@ -14,14 +14,14 @@ namespace DesktopPanel
         public static UIElement Wrap(BoxView view, BoxSetting box, PanelWindow panel)
         {
             var right = Handle(true,
-                () => panel.Rearrange(() => BoxSize.AddColumns(box, 1)), "Wider",
-                () => panel.Rearrange(() => BoxSize.AddColumns(box, -1)), "Narrower");
+                () => panel.ChangeAndSave(() => BoxSize.AddColumns(box, 1)), "Wider",
+                () => panel.ChangeAndSave(() => BoxSize.AddColumns(box, -1)), "Narrower");
             right.Margin = new Thickness(0, 0, 0, BoxGap);
             Grid.SetColumn(right, 1);
 
             var bottom = Handle(false,
-                () => panel.Rearrange(() => BoxSize.AddRows(box, view.ShownRows, 1)), "Taller",
-                () => panel.Rearrange(() => BoxSize.AddRows(box, view.ShownRows, -1)), "Shorter");
+                () => panel.ChangeAndSave(() => BoxSize.AddRows(box, view.ShownRows, 1)), "Taller",
+                () => panel.ChangeAndSave(() => BoxSize.AddRows(box, view.ShownRows, -1)), "Shorter");
             bottom.Margin = new Thickness(0, -BoxGap + 2, 0, 4);
             Grid.SetRow(bottom, 1);
 

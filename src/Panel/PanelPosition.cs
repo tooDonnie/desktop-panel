@@ -8,7 +8,7 @@ namespace DesktopPanel
     // bottom center, so growth stays anchored
     public static class PanelPosition
     {
-        static readonly string FilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DesktopPanel", "position.txt");
+        static readonly string FilePath = Path.Combine(AppInfo.DataFolder, "position.txt");
 
         public static void Save(Window window)
         {

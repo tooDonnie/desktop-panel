@@ -5,6 +5,7 @@ namespace DesktopPanel
 {
     public static class PanelMenu
     {
+        // null box means empty panel space
         public static ContextMenu Build(PanelWindow panel, BoxSetting box)
         {
             var menu = new ContextMenu();
@@ -15,7 +16,7 @@ namespace DesktopPanel
             {
                 menu.Items.Add(PanelStyle.Item("\uE8AC", "Rename box", () => Rename(panel, box)));
                 // folder stays on disk
-                menu.Items.Add(PanelStyle.Item("\uED1A", "Hide box", () => Save(panel, () => panel.Settings.Boxes.Remove(box))));
+                menu.Items.Add(PanelStyle.Item("\uED1A", "Hide box", () => panel.ChangeAndSave(() => panel.Settings.Boxes.Remove(box))));
             }
             menu.Items.Add(new Separator());
 
@@ -28,37 +29,26 @@ namespace DesktopPanel
             return menu;
         }
 
-        static void Add(PanelWindow panel, BoxSetting below)
+        static void Add(PanelWindow panel, BoxSetting above)
         {
             var boxes = panel.Settings.Boxes;
             var column = 1;
-            if (below != null) column = below.Column;
+            if (above != null) column = above.Column;
             else if (boxes.Count > 0) column = boxes.Max(box => box.Column);
 
             var added = panel.WhileHeldOpen(() => BoxEditor.Add(panel, panel, column));
             if (added == null) return;
 
-            Save(panel, () =>
+            panel.ChangeAndSave(() =>
             {
-                if (below == null) return;
-
-                var next = boxes.Where(box => box.Column == below.Column && box != added).SkipWhile(box => box != below).Skip(1).FirstOrDefault();
-                BoxLayout.Place(boxes, added, below.Column, next);
+                if (above != null) BoxLayout.PlaceBelow(boxes, added, above);
             });
         }
 
         static void Rename(PanelWindow panel, BoxSetting box)
         {
-            if (panel.WhileHeldOpen(() => BoxEditor.Rename(panel, panel, box))) Save(panel, () => { });
-        }
-
-        static void Save(PanelWindow panel, System.Action change)
-        {
-            panel.Change(() =>
-            {
-                change();
-                SettingsStore.Save(panel.Settings);
-            });
+            var renamed = panel.WhileHeldOpen(() => BoxEditor.Rename(panel, panel, box));
+            if (renamed) panel.ChangeAndSave(() => { });
         }
     }
 }
