@@ -23,11 +23,8 @@ namespace DesktopPanel
             return new List<BoxSetting>
             {
                 new BoxSetting { Name = "Games", Column = 1 },
-                new BoxSetting { Name = "Apps", Column = 2, IconsAcross = 6 },
-                new BoxSetting { Name = "Dev", Column = 3 },
-                new BoxSetting { Name = "Plans", Column = 4 },
-                new BoxSetting { Name = "Tickets", Column = 4 },
-                new BoxSetting { Name = "My Tools", Column = 4 },
+                new BoxSetting { Name = "Apps", Column = 2 },
+                new BoxSetting { Name = "Tools", Column = 3 },
             };
         }
 
