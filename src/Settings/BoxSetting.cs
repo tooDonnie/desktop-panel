@@ -11,6 +11,8 @@ namespace DesktopPanel
         public int Rows;
         public bool AddTile;
         public BoxSort Sort;
+        // null follows the theme
+        public string FillColor, LineColor, TitleColor, LabelColor;
         // file names, only for manual
         public List<string> Order = new List<string>();
 

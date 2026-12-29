@@ -17,7 +17,7 @@ To update, pick **Exit** on the tray icon and replace the exe. Your boxes and se
 - Boxes of shortcuts: drag files in, or use the + on a box
 - Sort, move and resize boxes
 - Pin it open, start with Windows
-- Color themes you can save, import and export
+- Color themes you can save, import and export, and own colors per box
 
 ## Build
 

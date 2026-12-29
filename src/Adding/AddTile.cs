@@ -9,7 +9,7 @@ namespace DesktopPanel
     {
         bool pressed;
 
-        public AddTile(BoxSetting box, PanelSettings settings, PanelWindow panel)
+        public AddTile(BoxSetting box, PanelSettings settings, string labelColor, PanelWindow panel)
         {
             var plus = new Border
             {
@@ -18,16 +18,16 @@ namespace DesktopPanel
                 Height = settings.IconSize,
                 CornerRadius = new CornerRadius(8),
                 BorderThickness = new Thickness(1),
-                BorderBrush = PanelTheme.Fill(settings.Text, 35),
+                BorderBrush = PanelTheme.Fill(labelColor, 35),
             };
             var glyph = (TextBlock)plus.Child;
-            glyph.Foreground = PanelTheme.Fill(settings.Text);
+            glyph.Foreground = PanelTheme.Fill(labelColor);
             glyph.HorizontalAlignment = HorizontalAlignment.Center;
             glyph.VerticalAlignment = VerticalAlignment.Center;
 
             var content = new StackPanel();
             content.Children.Add(plus);
-            content.Children.Add(new TextBlock { Text = "Add", Foreground = PanelTheme.Fill(settings.Text), FontSize = 11, TextAlignment = TextAlignment.Center, Height = 30 });
+            content.Children.Add(new TextBlock { Text = "Add", Foreground = PanelTheme.Fill(labelColor), FontSize = 11, TextAlignment = TextAlignment.Center, Height = 30 });
 
             Child = content;
             Padding = new Thickness(3);

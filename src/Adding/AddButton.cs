@@ -6,12 +6,12 @@ namespace DesktopPanel
 {
     public class AddButton : Button
     {
-        public AddButton(BoxSetting box, PanelSettings settings, PanelWindow panel)
+        public AddButton(BoxSetting box, string labelColor, PanelWindow panel)
         {
             Content = PanelStyle.Glyph("\uE710", 11);
             ToolTip = "Add apps to " + box.Name;
             Background = Brushes.Transparent;
-            Foreground = PanelTheme.Fill(settings.Text);
+            Foreground = PanelTheme.Fill(labelColor);
             Padding = new Thickness(4);
             BorderThickness = new Thickness(0);
             Opacity = 0.6;

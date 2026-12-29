@@ -28,7 +28,7 @@ namespace DesktopPanel
             return settings.IconSize + 36;
         }
 
-        public ShortcutTile(string shortcut, PanelSettings settings, PanelWindow panel)
+        public ShortcutTile(string shortcut, PanelSettings settings, string labelColor, PanelWindow panel)
         {
             this.shortcut = shortcut;
             this.panel = panel;
@@ -38,7 +38,7 @@ namespace DesktopPanel
             var label = new TextBlock
             {
                 Text = name,
-                Foreground = PanelTheme.Fill(settings.Text),
+                Foreground = PanelTheme.Fill(labelColor),
                 FontSize = 11,
                 TextAlignment = TextAlignment.Center,
                 TextWrapping = TextWrapping.Wrap,

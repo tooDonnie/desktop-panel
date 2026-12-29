@@ -14,6 +14,7 @@ namespace DesktopPanel
         readonly PanelSettings settings;
         readonly PanelWindow panel;
         readonly List<string> shortcuts;
+        readonly BoxColors colors;
 
         public readonly int ShownRows;
 
@@ -23,6 +24,7 @@ namespace DesktopPanel
             this.settings = settings;
             this.panel = panel;
 
+            colors = new BoxColors(box, settings);
             shortcuts = BoxSorting.Apply(box, panel.Folders.Shortcuts(box.Name));
             var tileCount = shortcuts.Count;
             if (box.AddTile) tileCount++;
@@ -30,8 +32,8 @@ namespace DesktopPanel
 
             var across = Math.Max(1, box.IconsAcross);
             var tiles = new UniformGrid { Columns = across, Width = across * ShortcutTile.WidthFor(settings), MinHeight = 40, VerticalAlignment = VerticalAlignment.Top };
-            if (box.AddTile) tiles.Children.Add(new AddTile(box, settings, panel));
-            foreach (var shortcut in shortcuts) tiles.Children.Add(new ShortcutTile(shortcut, settings, panel));
+            if (box.AddTile) tiles.Children.Add(new AddTile(box, settings, colors.Label, panel));
+            foreach (var shortcut in shortcuts) tiles.Children.Add(new ShortcutTile(shortcut, settings, colors.Label, panel));
 
             var scroll = new ScrollViewer
             {
@@ -50,10 +52,10 @@ namespace DesktopPanel
             Padding = new Thickness(4);
             Margin = new Thickness(0, 0, 0, 8);
             CornerRadius = new CornerRadius(10);
-            BorderBrush = PanelTheme.Fill(settings.BoxBorder);
+            BorderBrush = PanelTheme.Fill(colors.Line);
             BorderThickness = new Thickness(1);
             // empty space takes drops too
-            Background = PanelTheme.Fill(settings.BoxFill);
+            Background = PanelTheme.Fill(colors.Fill);
 
             ContextMenu = PanelMenu.Build(panel, box);
             AcceptFiles();
@@ -64,7 +66,7 @@ namespace DesktopPanel
             var title = new TextBlock
             {
                 Text = box.Name,
-                Foreground = PanelTheme.Fill(settings.TitleText),
+                Foreground = PanelTheme.Fill(colors.Title),
                 FontSize = 15,
                 FontWeight = FontWeights.SemiBold,
                 HorizontalAlignment = HorizontalAlignment.Center,
@@ -79,7 +81,7 @@ namespace DesktopPanel
                 var row = new Grid();
                 header.Child = null;
                 row.Children.Add(title);
-                row.Children.Add(new AddButton(box, settings, panel));
+                row.Children.Add(new AddButton(box, colors.Label, panel));
                 header.Child = row;
             }
             if (!panel.IsEditing) return header;

@@ -17,6 +17,7 @@ namespace DesktopPanel
             {
                 menu.Items.Add(PanelStyle.Item("\uE8AC", "Rename box", () => Rename(panel, box)));
                 menu.Items.Add(SortMenu.Build(panel, box));
+                menu.Items.Add(PanelStyle.Item("\uE790", "Box colors...", () => panel.WhileHeldOpen(() => new BoxColorsWindow(panel, box).ShowDialog())));
                 // folder stays on disk
                 menu.Items.Add(PanelStyle.Item("\uED1A", "Hide box", () => panel.ChangeAndSave(() => panel.Settings.Boxes.Remove(box))));
             }
