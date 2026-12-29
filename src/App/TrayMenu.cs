@@ -27,6 +27,7 @@ namespace DesktopPanel
             menu.Items.Add(PanelStyle.Item("\uE897", "How to use", () => HelpWindow.Open(settings)));
             menu.Items.Add(new Separator());
             menu.Items.Add(PanelStyle.Item("\uE713", "Settings", openSettings));
+            menu.Items.Add(PanelStyle.Item("\uE774", "Updates on GitHub", ProjectPage.Open));
             menu.Items.Add(PanelStyle.Item("\uE711", "Exit", exit));
             return menu;
         }

@@ -32,6 +32,7 @@ namespace DesktopPanel
             menu.Items.Add(PanelStyle.Item("\uE713", "Settings", panel.OpenSettings));
             menu.Items.Add(PanelStyle.Item("\uE72C", "Reset position", panel.ResetPosition));
             menu.Items.Add(PanelStyle.Item("\uE897", "How to use", () => HelpWindow.Open(panel.Settings)));
+            menu.Items.Add(PanelStyle.Item("\uE774", "Updates on GitHub", ProjectPage.Open));
             return menu;
         }
 
