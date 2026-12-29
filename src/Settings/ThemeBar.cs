@@ -30,7 +30,6 @@ namespace DesktopPanel
             actions.Children.Add(SettingsControls.SmallButton("Import...", () => Guard(Import)));
             actions.Children.Add(SettingsControls.SmallButton("Export...", () => Guard(Export)));
 
-            actions.Children.Add(SettingsControls.SmallButton("Copy AI prompt", () => Guard(CopyPrompt)));
 
             Children.Add(themes);
             Children.Add(actions);
@@ -41,15 +40,17 @@ namespace DesktopPanel
             return SettingsControls.SmallButton(theme.Name, () => { theme.ApplyTo(panel.Settings); changed(); });
         }
 
-        Button Own(ThemePreset theme)
+        UIElement Own(ThemePreset theme)
         {
-            var button = Pick(theme);
-            button.ToolTip = "Your theme. Right click to delete.";
-            var menu = new ContextMenu();
-            PanelStyle.Apply(menu, panel.Settings);
-            menu.Items.Add(PanelStyle.Item("\uE74D", "Delete theme", () => Guard(() => { store.Delete(theme.Name); changed(); })));
-            button.ContextMenu = menu;
-            return button;
+            var pick = Pick(theme);
+            pick.Margin = new Thickness(0, 0, 1, 4);
+            var delete = SettingsControls.SmallButton("\u00D7", () => Guard(() => { store.Delete(theme.Name); changed(); }));
+            delete.ToolTip = "Delete " + theme.Name;
+
+            var pair = new StackPanel { Orientation = Orientation.Horizontal };
+            pair.Children.Add(pick);
+            pair.Children.Add(delete);
+            return pair;
         }
 
         void Guard(Action action)
@@ -78,7 +79,7 @@ namespace DesktopPanel
 
         void Import()
         {
-            // AI replies often get saved as text
+            // hand written ones get saved as text
             var dialog = new OpenFileDialog { Filter = Filter + "|Text or XML|*.txt;*.xml" };
             if (dialog.ShowDialog(owner) != true) return;
 
@@ -93,12 +94,6 @@ namespace DesktopPanel
             store.Save(theme);
             theme.ApplyTo(panel.Settings);
             changed();
-        }
-
-        void CopyPrompt()
-        {
-            Clipboard.SetText(ThemePrompt.Build(ThemePreset.From("My theme", panel.Settings)));
-            MessageBox.Show(owner, "Copied. Paste it into an AI chat with a picture or a description of the look.\n\nSave the reply as a .theme file, then Import it.", AppInfo.Name);
         }
 
         void Export()
