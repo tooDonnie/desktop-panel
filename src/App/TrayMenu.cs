@@ -4,7 +4,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Interop;
-using System.Windows.Media;
 
 namespace DesktopPanel
 {
@@ -12,14 +11,9 @@ namespace DesktopPanel
     {
         public static ContextMenu Build(PanelSettings settings, Action toggle, Action openSettings, Action exit)
         {
-            var header = new TextBlock
-            {
-                Text = AppInfo.Name,
-                FontStyle = FontStyles.Italic,
-                Foreground = Brushes.Gray,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                Margin = new Thickness(0, 6, 0, 4),
-            };
+            // a separator skips the icon column, so it centers
+            var header = new Separator { Tag = AppInfo.Name + " " + AppInfo.Version };
+            header.SetResourceReference(FrameworkElement.StyleProperty, "MenuTitle");
 
             var startup = new MenuItem { Header = "Start with Windows", IsCheckable = true, IsChecked = AutoStart.Enabled, Icon = PanelStyle.Glyph("\uE7E8", 14) };
             startup.Click += (sender, e) => AutoStart.Enabled = startup.IsChecked;

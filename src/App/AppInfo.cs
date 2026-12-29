@@ -6,6 +6,7 @@ namespace DesktopPanel
     public static class AppInfo
     {
         public const string Name = "Desktop Panel";
+        public const string Version = "1.0";
 
         public static readonly string DataFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DesktopPanel");
 

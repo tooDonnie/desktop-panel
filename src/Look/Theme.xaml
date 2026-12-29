@@ -67,6 +67,16 @@
         </Setter>
     </Style>
 
+    <Style x:Key="MenuTitle" TargetType="Separator">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Separator">
+                    <TextBlock Text="{TemplateBinding Tag}" FontStyle="Italic" Foreground="Gray" HorizontalAlignment="Center" Margin="0,6,0,4" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator">
         <Setter Property="Template">
             <Setter.Value>
