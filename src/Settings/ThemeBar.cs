@@ -10,6 +10,9 @@ namespace DesktopPanel
     {
         const string Filter = "Desktop Panel theme|*" + ThemeStore.Extension;
 
+        // button only shows when this exists
+        static readonly string PromptFile = Path.Combine(AppInfo.DataFolder, "theme-template.theme");
+
         readonly ThemeStore store = new ThemeStore(Path.Combine(AppInfo.DataFolder, "Themes"));
         readonly PanelWindow panel;
         readonly Window owner;
@@ -30,6 +33,8 @@ namespace DesktopPanel
             actions.Children.Add(SettingsControls.SmallButton("Import...", () => Guard(Import)));
             actions.Children.Add(SettingsControls.SmallButton("Export...", () => Guard(Export)));
 
+
+            if (File.Exists(PromptFile)) actions.Children.Add(SettingsControls.SmallButton("Copy AI prompt", () => Guard(CopyPrompt)));
 
             Children.Add(themes);
             Children.Add(actions);
@@ -94,6 +99,12 @@ namespace DesktopPanel
             store.Save(theme);
             theme.ApplyTo(panel.Settings);
             changed();
+        }
+
+        void CopyPrompt()
+        {
+            Clipboard.SetText(File.ReadAllText(PromptFile));
+            MessageBox.Show(owner, "Copied. Paste it into an AI chat with a picture or a description of the look.", AppInfo.Name);
         }
 
         void Export()
