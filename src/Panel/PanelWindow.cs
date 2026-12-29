@@ -96,7 +96,7 @@ namespace DesktopPanel
             }
             catch (Exception error)
             {
-                MessageBox.Show(error.Message, AppInfo.Name);
+                LaunchFailure.Show(this, shortcut, error);
             }
         }
 
