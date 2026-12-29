@@ -4,6 +4,12 @@ A Windows panel for your shortcuts. It sits above the taskbar and opens from its
 
 ![Opening the panel and adding an app](src/Help/Pictures/demo.gif)
 
+## Download
+
+Get `DesktopPanel.zip` from the [latest release](https://github.com/tooDonnie/desktop-panel/releases/latest), unzip it somewhere it can stay, and run `DesktopPanel.exe`.
+
+The exe isn't signed, so Windows may warn you the first time. Click **More info**, then **Run anyway**.
+
 ## Features
 
 - Boxes of shortcuts, filled by drag and drop
