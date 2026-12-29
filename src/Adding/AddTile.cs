@@ -41,18 +41,9 @@ namespace DesktopPanel
             MouseLeftButtonDown += (sender, e) => pressed = true;
             MouseLeftButtonUp += (sender, e) =>
             {
-                if (pressed) Pick(box, panel);
+                if (pressed) AppAdder.Pick(box, panel);
                 pressed = false;
             };
-        }
-
-        static void Pick(BoxSetting box, PanelWindow panel)
-        {
-            var picker = new AddWindow(StartMenuApps.Find(), panel.Settings) { Owner = panel };
-            var accepted = panel.WhileHeldOpen(() => picker.ShowDialog());
-            if (accepted != true) return;
-
-            panel.Change(() => { foreach (var file in picker.Picked) panel.Folders.Add(box.Name, file); });
         }
     }
 }

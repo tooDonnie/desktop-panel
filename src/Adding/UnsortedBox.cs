@@ -12,6 +12,16 @@ namespace DesktopPanel
             return string.Equals(name, Name, StringComparison.OrdinalIgnoreCase);
         }
 
+        public static bool Shown(PanelSettings settings)
+        {
+            return settings.Boxes.Any(box => Matches(box.Name));
+        }
+
+        public static void Restore(PanelSettings settings)
+        {
+            settings.Boxes.Insert(0, new BoxSetting { Name = Name, Column = 1, AddTile = true });
+        }
+
         // once only, so hiding it sticks
         public static bool AddOnce(PanelSettings settings)
         {

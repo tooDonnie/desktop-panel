@@ -14,6 +14,7 @@ The exe isn't signed, so Windows may warn you the first time. Click **More info*
 
 - Boxes of shortcuts, filled by drag and drop
 - An Unsorted box with a + tile: pick installed apps or browse for files, sort later
+- Add apps to any box from its right click menu
 - Edit mode to move and resize boxes
 - Move the panel anywhere and lock it there
 - Themes, colors, icon size and font

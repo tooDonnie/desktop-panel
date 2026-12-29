@@ -11,12 +11,17 @@ namespace DesktopPanel
             var menu = new ContextMenu();
             PanelStyle.Apply(menu, panel.Settings);
 
+            if (box != null) menu.Items.Add(PanelStyle.Item("\uECC8", "Add apps...", () => AppAdder.Pick(box, panel)));
             menu.Items.Add(PanelStyle.Item("\uE710", "New box", () => Add(panel, box)));
             if (box != null)
             {
                 menu.Items.Add(PanelStyle.Item("\uE8AC", "Rename box", () => Rename(panel, box)));
                 // folder stays on disk
                 menu.Items.Add(PanelStyle.Item("\uED1A", "Hide box", () => panel.ChangeAndSave(() => panel.Settings.Boxes.Remove(box))));
+            }
+            if (!UnsortedBox.Shown(panel.Settings))
+            {
+                menu.Items.Add(PanelStyle.Item("\uE7A7", "Bring back Unsorted", () => BringBackUnsorted(panel)));
             }
             menu.Items.Add(new Separator());
 
@@ -42,6 +47,15 @@ namespace DesktopPanel
             panel.ChangeAndSave(() =>
             {
                 if (above != null) BoxLayout.PlaceBelow(boxes, added, above);
+            });
+        }
+
+        static void BringBackUnsorted(PanelWindow panel)
+        {
+            panel.ChangeAndSave(() =>
+            {
+                UnsortedBox.Restore(panel.Settings);
+                panel.Folders.Create(panel.Settings.Boxes[0].Name);
             });
         }
 
