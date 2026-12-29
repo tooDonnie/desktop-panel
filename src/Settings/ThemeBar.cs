@@ -30,6 +30,8 @@ namespace DesktopPanel
             actions.Children.Add(SettingsControls.SmallButton("Import...", () => Guard(Import)));
             actions.Children.Add(SettingsControls.SmallButton("Export...", () => Guard(Export)));
 
+            actions.Children.Add(SettingsControls.SmallButton("Copy AI prompt", () => Guard(CopyPrompt)));
+
             Children.Add(themes);
             Children.Add(actions);
         }
@@ -76,7 +78,8 @@ namespace DesktopPanel
 
         void Import()
         {
-            var dialog = new OpenFileDialog { Filter = Filter };
+            // AI replies often get saved as text
+            var dialog = new OpenFileDialog { Filter = Filter + "|Text or XML|*.txt;*.xml" };
             if (dialog.ShowDialog(owner) != true) return;
 
             var theme = ThemeStore.Read(dialog.FileName);
@@ -90,6 +93,12 @@ namespace DesktopPanel
             store.Save(theme);
             theme.ApplyTo(panel.Settings);
             changed();
+        }
+
+        void CopyPrompt()
+        {
+            Clipboard.SetText(ThemePrompt.Build(ThemePreset.From("My theme", panel.Settings)));
+            MessageBox.Show(owner, "Copied. Paste it into an AI chat with a picture or a description of the look.\n\nSave the reply as a .theme file, then Import it.", AppInfo.Name);
         }
 
         void Export()
