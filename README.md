@@ -1,8 +1,8 @@
 # Desktop Panel
 
-A Windows panel for your shortcuts. It sits above the taskbar and opens from a taskbar pin or the tray icon.
+A Windows panel for your shortcuts. It sits above the taskbar and opens from its icon by the clock. Can't see it? Click the ^ arrow there.
 
-![The panel](src/Help/Pictures/panel.png)
+![Opening the panel and adding an app](src/Help/Pictures/demo.gif)
 
 ## Features
 
@@ -52,7 +52,7 @@ Common changes:
 - **New menu entry:** `PanelMenu` (boxes), `TileMenu` (icons) or `TrayMenu`.
 - **New setting:** add a field to `PanelSettings`, then a row in `SettingsWindow`.
 - **Check the layout:** `DesktopPanel.exe --render out.png`.
-- **New How to use pictures:** `tools\\screenshots.ps1`, which draws demo boxes, then build again.
+- **New How to use pictures:** `tools\screenshots.ps1`, which draws demo boxes, then build again.
 
 ## AI disclaimer
 

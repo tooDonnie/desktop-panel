@@ -14,8 +14,8 @@ namespace DesktopPanel
         // title, text, picture or null
         static readonly string[][] Topics =
         {
-            new[] { "Open the panel", "Click it on the taskbar or by the clock. Click an icon to start it. Esc or a click elsewhere closes the panel.", "panel.png" },
-            new[] { "Add things", "Click + in Unsorted, tick your apps or Browse for any file. You can also drag a file or shortcut onto any box.", "add.png" },
+            new[] { "Find it", "The panel lives by the clock. Can't see its icon? Click the ^ arrow, it is in the hidden icons. Drag it next to the clock to keep it in sight.", "tray.png" },
+            new[] { "Open and add", "Click the icon, then + in Unsorted. Search your apps, tick them and press Add. Browse finds any other file. Esc or a click elsewhere closes the panel.", "demo.gif" },
             new[] { "Sort them", "Drag an icon to another box, or right click it and pick Move to. Remove from panel keeps the app or file on your PC.", null },
             new[] { "Arrange boxes", "Click the lock, pick Edit boxes. Drag a box by its title and drop it on a spot. The + on a side makes it bigger, hover it for \u2212. Click the lock when done.", "edit.png" },
             new[] { "Move the panel", "Click the lock, pick Move panel, drag it, click the lock again. Right click, Reset position puts it back.", null },
@@ -37,7 +37,7 @@ namespace DesktopPanel
         {
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
-            var width = Math.Min(860, SystemParameters.WorkArea.Width - 80);
+            var width = Math.Min(900, SystemParameters.WorkArea.Width - 80);
             var body = new StackPanel { Width = width, Margin = new Thickness(14, 0, 14, 6) };
             foreach (var topic in Topics) body.Children.Add(BuildTopic(topic[0], topic[1], topic[2]));
 
@@ -59,18 +59,28 @@ namespace DesktopPanel
 
         static UIElement BuildPicture(string name)
         {
-            var source = new BitmapImage();
+            var image = Load(name);
+            image.Stretch = Stretch.Uniform;
+            image.StretchDirection = StretchDirection.DownOnly;
+            image.MaxHeight = 525;
+            image.Margin = new Thickness(0, 8, 0, 0);
+            RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
+            return image;
+        }
+
+        static Image Load(string name)
+        {
             using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name))
             {
+                if (name.EndsWith(".gif")) return new AnimatedPicture(stream);
+
+                var source = new BitmapImage();
                 source.BeginInit();
                 source.CacheOption = BitmapCacheOption.OnLoad;
                 source.StreamSource = stream;
                 source.EndInit();
+                return new Image { Source = source };
             }
-
-            var image = new Image { Source = source, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly, MaxHeight = 460, Margin = new Thickness(0, 8, 0, 0) };
-            RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
-            return image;
         }
     }
 }
