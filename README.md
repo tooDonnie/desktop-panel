@@ -10,6 +10,15 @@ Get `DesktopPanel.zip` from the [latest release](https://github.com/tooDonnie/de
 
 The exe isn't signed, so Windows may warn you the first time. Click **More info**, then **Run anyway**.
 
+## Update
+
+1. Right click the icon by the clock and pick **Exit**.
+2. Download the zip from the [latest release](https://github.com/tooDonnie/desktop-panel/releases/latest).
+3. Unzip it over the old `DesktopPanel.exe`, in the same folder.
+4. Run it.
+
+Your boxes, shortcuts and settings stay.
+
 ## Features
 
 - Boxes of shortcuts, filled by drag and drop
